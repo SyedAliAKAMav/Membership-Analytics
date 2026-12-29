@@ -1,0 +1,7 @@
+membership_analytics:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: membership.duckdb
+      threads: 4

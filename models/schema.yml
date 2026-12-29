@@ -1,0 +1,36 @@
+version: 2
+models:
+  - name: stg_members
+    description: One record per synthetic member; inactive_month is the first inactive month.
+    columns:
+      - name: member_id
+        tests: [unique, not_null]
+  - name: stg_orders
+    description: One fulfilled single-product order from an active membership.
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: member_id
+        tests: [not_null]
+  - name: stg_products
+    description: Product catalogue with launch date and unit economics.
+    columns:
+      - name: product_id
+        tests: [unique, not_null]
+  - name: fct_member_month
+    description: Active member-month fact including members who did not shop.
+  - name: cohort_retention
+    description: Retained membership percentage by join month and tenure, observed months only.
+  - name: member_value
+    description: Observed gross contribution per member with fixed-horizon eligibility flags.
+    columns:
+      - name: member_id
+        tests: [unique, not_null]
+  - name: acquisition_performance
+    description: Channel-level fixed-horizon gross contribution, CAC and retention.
+  - name: product_launch_performance
+    description: Product sales and first-time shopper attribution in the first 30 days after launch.
+  - name: early_shopping_retention
+    description: Observational comparison of retention by channel and first-month shopping.
+  - name: monthly_performance
+    description: Membership movement, churn and revenue at calendar-month grain.
