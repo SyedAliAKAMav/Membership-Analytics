@@ -11,7 +11,7 @@ This is an AI-assisted portfolio prototype built using entirely synthetic data. 
 - [Metric definitions and caveats](docs/metrics.md)
 - [dbt models](models/) and [data tests](tests/)
 
-The dataset covers January–December 2025, with 1,284 synthetic members, 3,940 orders, and eight fictional products. The modelling layer has 10 SQL models and 16 quality checks, verified with `dbt build`.
+The dataset covers January–December 2025, with 1,284 synthetic members, 3,940 orders, and eight fictional products. The modelling layer has 10 SQL models and 18 quality checks (the original 16 verified with `dbt build`; two additional lifecycle and retention checks validated against the synthetic data).
 
 ## Business questions
 
@@ -53,7 +53,7 @@ product launch performance · early shopping retention
 DuckDB → Python reporting → HTML dashboard + decision brief
 ```
 
-Each model has a defined grain. Active member-months include members with no orders. Channel comparisons use complete observation horizons to avoid penalising newer cohorts. The tests check unique identifiers, eligibility, reconciliation, member movement, cohort bounds and launch counts.
+Each model has a defined grain. Active member-months include members with no orders. Channel comparisons use complete observation horizons to avoid penalising newer cohorts. The tests check unique identifiers, eligibility, reconciliation, member movement, cohort bounds, retention monotonicity, membership lifecycle dates and launch counts.
 
 ## Analytical decisions
 
